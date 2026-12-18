@@ -1,0 +1,22 @@
+resources:
+  jobs:
+    marsh_job:
+      name: marsh_job
+      tasks:
+        - task_key: ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/tlyemul@gmail.com/marsh_admin/dabs/src/ingestion
+            source: WORKSPACE
+        - task_key: silver
+          depends_on:
+            - task_key: ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/tlyemul@gmail.com/marsh_admin/dabs/src/silver
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/tlyemul@gmail.com
